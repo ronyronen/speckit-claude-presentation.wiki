@@ -47,6 +47,37 @@ code speckit-claude-presentation.code-workspace
 
 Spec Kit is **already initialized** in this repo (`.specify/`, `.claude/skills/`, `.agents/skills/` are committed), so you do not need to install it just to explore.
 
+## 🧰 PlatformIO in brief
+
+> 🟢 **Level: beginner.** Read this once before step 3.
+
+**PlatformIO** is the tool that turns our C++ code into firmware and puts it on the board. You never install a compiler or a library by hand. PlatformIO reads one file, `platformio.ini`, downloads exactly what that file asks for, builds the code and uploads it over USB. The `pio` commands in step 3 are PlatformIO.
+
+Here is the default part of our `platformio.ini`, explained line by line:
+
+```ini
+[env:heltec_wifi_kit_32_V3_dht22]   ; a named "environment" = one way to build
+platform  = espressif32             ; the chip family (ESP32)
+board     = heltec_wifi_kit_32_V3   ; our exact board, so pins and memory are right
+framework = arduino                 ; we write Arduino-style code (setup / loop)
+monitor_speed = 115200              ; speed of the Serial messages to your laptop
+lib_deps  =                         ; libraries PlatformIO downloads for us:
+    adafruit/DHT sensor library     ;   reads the DHT22
+    thingpulse/...SSD1306...        ;   draws on the OLED screen
+```
+
+**Three environments, one file**
+
+| Environment | What it is for |
+|---|---|
+| `heltec_wifi_kit_32_V3_dht22` | ⭐ The default. Firmware for the board with the DHT22 |
+| `heltec_wifi_kit_32_V3` | The same firmware for the BME280 sensor |
+| `native` | Runs the unit tests **on your laptop**. No board needed |
+
+> 💡 **Why `native` matters:** the decision logic (OK / WARNING / SENSOR ERROR) does not touch any hardware, so you can test it before you even own a board.
+
+Full file: [firmware/platformio.ini](https://github.com/ronyronen/speckit-claude-presentation/blob/main/firmware/platformio.ini).
+
 ## 3️⃣ Test and build the firmware
 
 ```bash

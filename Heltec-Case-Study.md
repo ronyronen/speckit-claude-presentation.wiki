@@ -6,6 +6,35 @@
 |---|---|
 | ![OLED showing OK and 24.0C, DHT22 wired to GPIO4](images/hardware-dht22-ok.jpg) | ![OLED showing WARNING and 26.6C](images/hardware-dht22-warning.jpg) |
 
+## 🧩 Meet the hardware
+
+> 🟢 **Level: beginner.** No electronics background needed.
+
+**The board.** The Heltec WiFi Kit V3 is a small **microcontroller** board. A microcontroller is a whole tiny computer on one chip: processor, memory and pins to talk to the outside world. It runs one program, over and over, from the moment it gets power. (A *microprocessor*, like the one in your laptop, is only the brain. It needs a whole computer built around it.) The chip on this board is an **ESP32-S3** with 8 MB of storage, running at 240 MHz. The board also has a USB-C port, for power and for uploading code, and a small 0.96" **OLED** screen. Wi-Fi is built in, but this project does not use it.
+
+**The sensor.** We use a **DHT22** (also sold as **AM2302**). It is a small module with three pins: power (VCC), ground (GND) and DATA. It measures temperature and sends the value to the board over that single DATA wire. It is slow on purpose: it can only be read about once every 2 seconds, which is why the spec reads it every 2 seconds. The firmware also supports a **BME280**, which shares the screen's I2C wires. That build compiles, but it has not been re-tested on the board yet.
+
+<details>
+<summary>📖 Five words you will meet</summary>
+
+- **GPIO**: a numbered pin the program can switch on and off or read from.
+- **I2C**: a two-wire "bus" that lets several parts (screen, sensor) share the same wires.
+- **OLED**: the small screen. Each pixel lights itself, so there is no backlight.
+- **Firmware**: the program that lives on the board.
+- **Flashing**: copying the firmware onto the board over USB.
+
+</details>
+
+| What | Connected to |
+|---|---|
+| DHT22 DATA | `GPIO4` |
+| OLED screen (I2C) | `SDA = GPIO17`, `SCL = GPIO18`, `RST = GPIO21` |
+| Power for the screen and sensor | `Vext = GPIO36` (switched on by setting it LOW) |
+
+> ⚠️ **Heads-up:** most ESP32 tutorials use pins 21/22 for I2C. On this board the screen is on **17/18**. Use the wrong pins and the screen stays blank.
+
+New to the build tools? See [PlatformIO in brief](Try-It-Yourself#-platformio-in-brief).
+
 ## 🔍 Look closely at the WARNING photo
 
 It shows **26.6 °C and still says WARNING**. That is not a bug, it is the spec. The reading went above 27, the warning switched on, and it stays on until the temperature drops below 25. That is the hysteresis band, visible on real hardware. The warm-up came from a hand around the sensor.
