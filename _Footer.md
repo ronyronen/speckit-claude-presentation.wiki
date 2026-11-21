@@ -1,0 +1,1 @@
+🏠 [Home](Home) · 📦 [Repository](https://github.com/ronyronen/speckit-claude-presentation) · 🎤 [Slides](Slides-and-Transcripts) · ⚖️ [MIT License](https://github.com/ronyronen/speckit-claude-presentation/blob/main/LICENSE)
